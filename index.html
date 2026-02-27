@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mappa Interattiva</title>
+
+  <!-- Stili -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Credenziali (file locale, non committato) -->
+  <script src="config.js"></script>
+
+  <!-- Google Maps JavaScript API (RESTful Web Service via HTTPS) -->
+  <script>(g => {
+    var h, a, k, p = "The Google Maps JavaScript API", c = "google", l = "importLibrary", q = "__ib__", m = document, b = window;
+    b = b[c] || (b[c] = {}); var d = b.maps || (b.maps = {}), r = new Set, e = new URLSearchParams,
+      u = () => h || (h = new Promise(async (f, n) => {
+        await (a = m.createElement("script")); e.set("libraries", [...r] + "");
+        for (k in g) e.set(k.replace(/[A-Z]/g, t => "_" + t[0].toLowerCase()), g[k]);
+        e.set("callback", c + ".maps." + q); a.src = `https://maps.${c}apis.com/maps/api/js?` + e;
+        d[q] = f; a.onerror = () => h = n(Error(p + " could not load."));
+        a.nonce = m.querySelector("script[nonce]")?.nonce || ""; m.head.append(a)
+      }));
+    d[l] ? console.warn(p + " only loads once. Ignoring:", g) : d[l] = (f, ...n) => r.add(f) && u().then(() => d[l](f, ...n))
+  })({ key: MAPS_API_KEY, v: "weekly" });</script>
+</head>
+
+<body>
+  <div class="app-container">
+
+    <!-- Header -->
+    <header>
+      <h1>Mappa Interattiva</h1>
+      <span id="header-coords">—</span>
+    </header>
+
+    <!-- Main -->
+    <div class="main">
+
+      <!-- Mappa -->
+      <div id="map"></div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+
+        <!-- Posizione attuale -->
+        <div class="section">
+          <p class="section-title">Posizione Attuale</p>
+
+          <div class="coords-display">
+            <div class="coord-item">
+              <label>Latitudine</label>
+              <span id="cur-lat">—</span>
+            </div>
+            <div class="coord-item">
+              <label>Longitudine</label>
+              <span id="cur-lng">—</span>
+            </div>
+          </div>
+
+          <div id="status" class="status hidden">
+            <div class="status-dot"></div>
+            <span id="status-text"></span>
+          </div>
+
+          <button class="btn btn-primary" onclick="getMyLocation()">
+            <svg viewBox="0 0 24 24"><path d="M12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm8.94 3A8.994 8.994 0 0 0 13 3.06V1h-2v2.06A8.994 8.994 0 0 0 3.06 11H1v2h2.06A8.994 8.994 0 0 0 11 20.94V23h2v-2.06A8.994 8.994 0 0 0 20.94 13H23v-2h-2.06zM12 19c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+            Trova la mia posizione
+          </button>
+        </div>
+
+        <!-- Vai a coordinate -->
+        <div class="section">
+          <p class="section-title">Vai a Coordinate</p>
+
+          <div class="input-group">
+            <div class="input-row">
+              <div class="input-field">
+                <label>Latitudine</label>
+                <input type="number" id="input-lat" placeholder="es. 41.9028" min="-90" max="90" step="any">
+              </div>
+              <div class="input-field">
+                <label>Longitudine</label>
+                <input type="number" id="input-lng" placeholder="es. 12.4964" min="-180" max="180" step="any">
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-secondary" onclick="goToCoords()">
+            <svg viewBox="0 0 24 24"><path d="M21 3L3 10.53v.98l6.84 2.65L12.48 21h.98L21 3z"/></svg>
+            Naviga
+          </button>
+        </div>
+
+        <!-- Cronologia -->
+        <div class="section">
+          <p class="section-title">Cronologia</p>
+          <div class="history-list" id="history-list">
+            <p class="history-empty">Nessuna destinazione salvata</p>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">Google Maps JavaScript API &mdash; RESTful Web Service</div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Logica applicazione -->
+  <script src="app.js"></script>
+</body>
+
+</html>
